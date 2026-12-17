@@ -10,6 +10,7 @@
     "build-noenv": "ng build --configuration=production-noenv",
     "build-keep-js": "ng build --configuration=production && gzip -9 -k ./dist/homer-ui/*.js",
     "test": "ng test",
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadlessCI",
     "lint": "ng lint",
     "e2e": "ng e2e"
   },

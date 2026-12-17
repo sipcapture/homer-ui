@@ -1,20 +1,16 @@
-// This file is required by karma.conf.js and loads recursively all the .spec and framework files
+// Test entry point: sets up zone.js testing and the Angular test environment.
 
-import 'zone.js/dist/zone-testing';
+import 'zone.js/testing';
 import { getTestBed } from '@angular/core/testing';
 import {
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting
 } from '@angular/platform-browser-dynamic/testing';
 
-declare const require: any;
-
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting()
 );
-// Then we find all the tests.
-const context = require.context('./', true, /\.spec\.ts$/);
-// And load the modules.
-context.keys().map(context);
+// Spec files are discovered by the Karma builder (default include: **/*.spec.ts);
+// webpack's require.context is no longer available here.
